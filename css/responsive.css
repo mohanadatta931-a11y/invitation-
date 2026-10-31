@@ -1,0 +1,78 @@
+/* ==========================================================================
+   responsive.css — mobile-first overrides. Base styles in style.css are the
+   phone layout; everything here progressively enhances for larger screens.
+   ========================================================================== */
+
+/* very small phones (≤ 360px) */
+@media (max-width: 360px) {
+  :root { --dock-h: 66px; }
+  .dock a { min-width: 44px; padding-inline: 3px; }
+  .dock span { font-size: .5rem; letter-spacing: .06em; }
+  .btn { padding-inline: 1.4em; letter-spacing: .14em; }
+  .schedule li { grid-template-columns: 4.6em 20px 1fr; }
+  .schedule li::after { left: calc(4.6em + 10px + 9.25px); }
+  .music-btn { width: 46px; height: 46px; right: 10px; }
+}
+
+/* landscape phones / short viewports */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { min-height: 0; padding-top: 32px; }
+  .scroll-hint { display: none; }
+  .intro__kicker { font-size: .7rem; }
+  .intro__hint { margin-top: 6px; font-size: 1.4rem; }
+  .intro__note { display: none; }
+  .frame { width: min(56vw, 340px); }
+}
+
+/* ≥ 600px : large phones / small tablets */
+@media (min-width: 600px) {
+  .hero__facts { grid-template-columns: repeat(3, 1fr); gap: 0; }
+  .hero__facts li { border-block: 0; border-inline: 1px solid rgba(181, 142, 75, .3); padding-inline: 14px; }
+  .hero__facts li:first-child { border-left: 0; }
+  .hero__facts li:last-child { border-right: 0; }
+  .event-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery { columns: 3; }
+  .lb-prev { left: 20px; bottom: auto; top: 50%; transform: translateY(-50%); }
+  .lb-next { right: 20px; bottom: auto; top: 50%; transform: translateY(-50%); }
+  .lightbox { padding: 56px 84px; }
+  .lb-figure img { max-height: calc(100svh - 140px); }
+  .dock a { min-width: 62px; }
+  .dock span { font-size: .6rem; }
+  .music-btn { right: 22px; }
+}
+
+/* ≥ 900px : tablets landscape / laptops */
+@media (min-width: 900px) {
+  .details-split { grid-template-columns: 1.15fr 1fr; }
+  .location { display: grid; grid-template-columns: 1.1fr 1fr; align-items: stretch; }
+  .map { aspect-ratio: auto; min-height: 340px; height: 100%; }
+  .location__body { display: flex; flex-direction: column; justify-content: center; }
+  .btn-row { justify-content: center; }
+
+  /* story timeline: alternate left / right around a centre line */
+  .container--narrow:has(.timeline) { width: min(100% - 2 * var(--gutter), 960px); }
+  .timeline { padding-left: 0; gap: 12px; }
+  .timeline::before { left: 50%; transform: translateX(-50%); }
+  .tl-item { width: calc(50% - 38px); }
+  .tl-item:nth-child(odd) { text-align: right; justify-self: start; }
+  .tl-item:nth-child(even) { justify-self: end; text-align: left; margin-top: -28px; }
+  .tl-item::before { top: 12px; }
+  .tl-item:nth-child(odd)::before { left: auto; right: -50px; }
+  .tl-item:nth-child(even)::before { left: -50px; }
+  .tl-item.card, .tl-item .card { padding: 22px 26px; }
+}
+
+/* ≥ 1200px : desktop */
+@media (min-width: 1200px) {
+  .gallery { columns: 4; }
+  .section { padding-block: 130px; }
+  .frame { width: 440px; }
+  .hero__inner { gap: 26px; }
+}
+
+/* large monitors */
+@media (min-width: 1700px) {
+  body { font-size: 1.4rem; }
+  .container { width: min(100% - 2 * var(--gutter), 1280px); }
+  .frame { width: 480px; }
+}
