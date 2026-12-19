@@ -27,17 +27,21 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Pinyon+Script&display=swap">
 
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
 
   <script>document.documentElement.className = 'js';</script>
-  <noscript><style>.intro{display:none!important}.dock,.music-btn{display:none!important}[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+  <noscript><style>.intro{display:none!important}.dock,.music-btn,.lang-btn{display:none!important}[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body>
-<a class="skip-link" href="#hero">Skip to the invitation</a>
+<a class="skip-link" href="#hero" data-i18n="skipLink">Skip to the invitation</a>
+<button class="lang-btn" id="lang-toggle" type="button" aria-label="Switch language to Arabic">
+  <span class="lang-btn__glyph" aria-hidden="true">✦</span>
+  <span class="lang-btn__text">العربية</span>
+</button>
 
 <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="gold-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D6A4"/><stop offset=".5" stop-color="#B58E4B"/><stop offset="1" stop-color="#8C6A2E"/></linearGradient>
@@ -93,7 +97,7 @@
 <div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Wedding invitation envelope">
   <div class="intro__sparkles" aria-hidden="true"></div>
   <div class="intro__inner">
-    <p class="intro__guest" id="intro-guest" hidden>Dear <span></span>,</p>
+    <p class="intro__guest" id="intro-guest" hidden><span data-i18n="dear">Dear</span> <b class="intro__guest-name"></b>,</p>
     <p class="intro__kicker" data-cfg="intro.kicker">This invitation is exclusive for you</p>
 
     <div class="envelope" id="envelope">
@@ -187,14 +191,14 @@
       <p class="hero__message" data-reveal data-cfg="couple.message">Together with our families, we invite you to celebrate the beginning of our forever.</p>
 
       <ul class="hero__facts" data-reveal>
-        <li><span class="label">Date</span><strong data-fmt="date-long">12 June 2027</strong><small data-fmt="weekday">Saturday</small></li>
-        <li><span class="label">Time</span><strong data-fmt="time">6:00 PM</strong><small>Ceremony</small></li>
-        <li><span class="label">Venue</span><strong data-cfg="venue.name">The Garden Hall</strong><small data-cfg="venue.city">Cairo, Egypt</small></li>
+        <li><span class="label" data-i18n="factDate">Date</span><strong data-fmt="date-long">12 June 2027</strong><small data-fmt="weekday">Saturday</small></li>
+        <li><span class="label" data-i18n="factTime">Time</span><strong data-fmt="time">6:00 PM</strong><small data-i18n="factCeremony">Ceremony</small></li>
+        <li><span class="label" data-i18n="factVenue">Venue</span><strong data-cfg="venue.name">The Garden Hall</strong><small data-cfg="venue.city">Cairo, Egypt</small></li>
       </ul>
 
       <div class="hero__actions" data-reveal>
-        <a class="btn btn--primary" href="#rsvp">Kindly RSVP</a>
-        <a class="btn btn--ghost" href="#date">Save the date</a>
+        <a class="btn btn--primary" href="#rsvp" data-i18n="btnRsvp">Kindly RSVP</a>
+        <a class="btn btn--ghost" href="#date" data-i18n="btnSaveDate">Save the date</a>
       </div>
     </div>
     <a class="scroll-hint" href="#date" aria-label="Scroll to the next section"><span></span></a>
@@ -204,7 +208,7 @@
   <section class="section section--tint" id="date" aria-labelledby="date-title">
     <div class="container container--narrow">
       <header class="section__head" data-reveal>
-        <p class="eyebrow">Save the date</p>
+        <p class="eyebrow" data-i18n="eyebrowSaveDate">Save the date</p>
         <h2 class="section__title" id="date-title"><span data-fmt="month-year">June 2027</span></h2>
         <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
       </header>
@@ -212,18 +216,18 @@
       <div class="calendar card" data-reveal id="calendar" aria-label="Wedding date on the calendar"></div>
 
       <div class="countdown" id="countdown" data-reveal role="timer" aria-label="Time remaining until the wedding">
-        <p class="countdown__label">Counting down to forever</p>
+        <p class="countdown__label" data-i18n="countdownLabel">Counting down to forever</p>
         <div class="countdown__grid">
-          <div class="cd-unit"><span class="cd-num" data-unit="days">00</span><span class="cd-name">Days</span></div>
-          <div class="cd-unit"><span class="cd-num" data-unit="hours">00</span><span class="cd-name">Hours</span></div>
-          <div class="cd-unit"><span class="cd-num" data-unit="minutes">00</span><span class="cd-name">Minutes</span></div>
-          <div class="cd-unit"><span class="cd-num" data-unit="seconds">00</span><span class="cd-name">Seconds</span></div>
+          <div class="cd-unit"><span class="cd-num" data-unit="days">00</span><span class="cd-name" data-i18n="unitDays">Days</span></div>
+          <div class="cd-unit"><span class="cd-num" data-unit="hours">00</span><span class="cd-name" data-i18n="unitHours">Hours</span></div>
+          <div class="cd-unit"><span class="cd-num" data-unit="minutes">00</span><span class="cd-name" data-i18n="unitMinutes">Minutes</span></div>
+          <div class="cd-unit"><span class="cd-num" data-unit="seconds">00</span><span class="cd-name" data-i18n="unitSeconds">Seconds</span></div>
         </div>
         <p class="countdown__done" id="countdown-done" hidden></p>
       </div>
 
       <div class="center" data-reveal>
-        <button class="btn btn--ghost" type="button" id="btn-ics">Add to calendar</button>
+        <button class="btn btn--ghost" type="button" id="btn-ics" data-i18n="btnCalendar">Add to calendar</button>
       </div>
     </div>
   </section>
@@ -233,8 +237,8 @@
     <svg class="bg-flower bg-flower--story" aria-hidden="true" data-parallax="0.05"><use href="#f-blue"/></svg>
     <div class="container container--narrow">
       <header class="section__head" data-reveal>
-        <p class="eyebrow">How it began</p>
-        <h2 class="section__title" id="story-title">Our Story</h2>
+        <p class="eyebrow" data-i18n="eyebrowStory">How it began</p>
+        <h2 class="section__title" id="story-title" data-i18n="titleStory">Our Story</h2>
         <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
       </header>
       <ol class="timeline" id="story-list"></ol>
@@ -245,8 +249,8 @@
   <section class="section section--tint" id="details" aria-labelledby="details-title">
     <div class="container">
       <header class="section__head" data-reveal>
-        <p class="eyebrow">The celebration</p>
-        <h2 class="section__title" id="details-title">Wedding Details</h2>
+        <p class="eyebrow" data-i18n="eyebrowDetails">The celebration</p>
+        <h2 class="section__title" id="details-title" data-i18n="titleDetails">Wedding Details</h2>
         <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
       </header>
 
@@ -254,7 +258,7 @@
 
       <div class="details-split">
         <article class="card" data-reveal aria-labelledby="schedule-title">
-          <h3 class="card__title" id="schedule-title">Wedding Day Schedule</h3>
+          <h3 class="card__title" id="schedule-title" data-i18n="titleSchedule">Wedding Day Schedule</h3>
           <ol class="schedule" id="schedule-list"></ol>
         </article>
 
@@ -272,8 +276,8 @@
   <section class="section" id="gallery" aria-labelledby="gallery-title">
     <div class="container">
       <header class="section__head" data-reveal>
-        <p class="eyebrow">Moments</p>
-        <h2 class="section__title" id="gallery-title">Photo Gallery</h2>
+        <p class="eyebrow" data-i18n="eyebrowGallery">Moments</p>
+        <h2 class="section__title" id="gallery-title" data-i18n="titleGallery">Photo Gallery</h2>
         <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
       </header>
       <ul class="gallery" id="gallery-grid" aria-label="Photo gallery"></ul>
@@ -284,8 +288,8 @@
   <section class="section section--tint" id="location" aria-labelledby="location-title">
     <div class="container container--narrow">
       <header class="section__head" data-reveal>
-        <p class="eyebrow">Find us</p>
-        <h2 class="section__title" id="location-title">Location</h2>
+        <p class="eyebrow" data-i18n="eyebrowLocation">Find us</p>
+        <h2 class="section__title" id="location-title" data-i18n="titleLocation">Location</h2>
         <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
       </header>
       <div class="card location" data-reveal>
@@ -304,8 +308,8 @@
           <p data-cfg="venue.address">12 Example Street, Zamalek, Cairo, Egypt</p>
           <p class="muted" data-cfg="venue.note"></p>
           <div class="btn-row">
-            <a class="btn btn--primary" id="btn-maps" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
-            <button class="btn btn--ghost" type="button" id="btn-load-map">Show map here</button>
+            <a class="btn btn--primary" id="btn-maps" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" data-i18n="btnMaps">Open in Google Maps</a>
+            <button class="btn btn--ghost" type="button" id="btn-load-map" data-i18n="btnLoadMap">Show map here</button>
           </div>
         </div>
       </div>
@@ -317,8 +321,8 @@
     <svg class="bg-flower bg-flower--rsvp" aria-hidden="true" data-parallax="-0.05"><use href="#f-cream"/></svg>
     <div class="container container--narrow">
       <header class="section__head" data-reveal>
-        <p class="eyebrow">Will you join us?</p>
-        <h2 class="section__title" id="rsvp-title">RSVP</h2>
+        <p class="eyebrow" data-i18n="eyebrowRsvp">Will you join us?</p>
+        <h2 class="section__title" id="rsvp-title" data-i18n="titleRsvp">RSVP</h2>
         <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
         <p class="muted" data-cfg="rsvp.deadline"></p>
       </header>
@@ -328,31 +332,31 @@
 
         <form id="rsvp-form" novalidate>
           <div class="field">
-            <label for="rsvp-name">Full name</label>
+            <label for="rsvp-name" data-i18n="labelFullName">Full name</label>
             <input id="rsvp-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="rsvp-name-err">
             <p class="field__error" id="rsvp-name-err" aria-live="polite"></p>
           </div>
 
           <fieldset class="field choice" aria-describedby="rsvp-att-err">
-            <legend>Will you be attending?</legend>
-            <label class="pill"><input type="radio" name="attendance" value="yes"><span>Joyfully accept</span></label>
-            <label class="pill"><input type="radio" name="attendance" value="no"><span>Regretfully decline</span></label>
+            <legend data-i18n="legendAttend">Will you be attending?</legend>
+            <label class="pill"><input type="radio" name="attendance" value="yes"><span data-i18n="optAccept">Joyfully accept</span></label>
+            <label class="pill"><input type="radio" name="attendance" value="no"><span data-i18n="optDecline">Regretfully decline</span></label>
             <p class="field__error" id="rsvp-att-err" aria-live="polite"></p>
           </fieldset>
 
           <div class="field" id="rsvp-guests-wrap" hidden>
-            <label for="rsvp-guests">Number of guests (including you)</label>
+            <label for="rsvp-guests" data-i18n="labelGuests">Number of guests (including you)</label>
             <select id="rsvp-guests" name="guests"></select>
           </div>
 
           <div class="field">
-            <label for="rsvp-message">A message for the couple <span class="optional">(optional)</span></label>
+            <label for="rsvp-message"><span data-i18n="labelMsg">A message for the couple</span> <span class="optional" data-i18n="optionalTag">(optional)</span></label>
             <textarea id="rsvp-message" name="message" rows="4" maxlength="500"></textarea>
           </div>
 
           <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-          <button class="btn btn--primary btn--block" type="submit" id="rsvp-submit"><span class="btn__label">Send my reply</span><span class="spinner" aria-hidden="true"></span></button>
+          <button class="btn btn--primary btn--block" type="submit" id="rsvp-submit"><span class="btn__label" data-i18n="btnSendRsvp">Send my reply</span><span class="spinner" aria-hidden="true"></span></button>
           <p class="form-status" id="rsvp-status" role="status" aria-live="polite"></p>
         </form>
 
@@ -370,28 +374,28 @@
   <section class="section section--tint" id="wishes" aria-labelledby="wishes-title">
     <div class="container">
       <header class="section__head" data-reveal>
-        <p class="eyebrow">With love</p>
-        <h2 class="section__title" id="wishes-title">Wishes &amp; Gifts</h2>
+        <p class="eyebrow" data-i18n="eyebrowWishes">With love</p>
+        <h2 class="section__title" id="wishes-title" data-i18n="titleWishes">Wishes &amp; Gifts</h2>
         <svg class="divider" aria-hidden="true"><use href="#divider"/></svg>
       </header>
 
       <div class="details-split">
         <article class="card" id="guestbook" data-reveal aria-labelledby="guestbook-title">
-          <h3 class="card__title" id="guestbook-title">Guestbook</h3>
+          <h3 class="card__title" id="guestbook-title" data-i18n="titleGuestbook">Guestbook</h3>
           <p class="notice" id="gb-demo" role="note" hidden></p>
           <form id="gb-form" novalidate>
             <div class="field">
-              <label for="gb-name">Your name</label>
+              <label for="gb-name" data-i18n="labelYourName">Your name</label>
               <input id="gb-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="gb-name-err">
               <p class="field__error" id="gb-name-err" aria-live="polite"></p>
             </div>
             <div class="field">
-              <label for="gb-wish">Your wishes</label>
+              <label for="gb-wish" data-i18n="labelYourWish">Your wishes</label>
               <textarea id="gb-wish" name="wish" rows="3" maxlength="400" required aria-describedby="gb-wish-err"></textarea>
               <p class="field__error" id="gb-wish-err" aria-live="polite"></p>
             </div>
             <div class="hp" aria-hidden="true"><label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-            <button class="btn btn--primary" type="submit" id="gb-submit"><span class="btn__label">Send wishes</span><span class="spinner" aria-hidden="true"></span></button>
+            <button class="btn btn--primary" type="submit" id="gb-submit"><span class="btn__label" data-i18n="btnSendWish">Send wishes</span><span class="spinner" aria-hidden="true"></span></button>
             <p class="form-status" id="gb-status" role="status" aria-live="polite"></p>
           </form>
           <ul class="wishes" id="gb-list" hidden></ul>
@@ -420,8 +424,8 @@
       <p class="closing__names" data-reveal><span data-cfg="couple.first">Layla</span> <i>&amp;</i> <span data-cfg="couple.second">Omar</span></p>
       <p class="closing__date" data-reveal data-fmt="date-long">12 June 2027</p>
       <div class="btn-row btn-row--center" data-reveal>
-        <button class="btn btn--light" type="button" id="btn-share">Share this invitation</button>
-        <a class="btn btn--outline-light" href="#hero">Back to the top</a>
+        <button class="btn btn--light" type="button" id="btn-share" data-i18n="btnShare">Share this invitation</button>
+        <a class="btn btn--outline-light" href="#hero" data-i18n="btnTop">Back to the top</a>
       </div>
       <p class="sr-status" id="share-status" role="status" aria-live="polite"></p>
     </div>
@@ -430,12 +434,12 @@
 
 <!-- ============================ FLOATING UI ============================ -->
 <nav class="dock" id="dock" aria-label="Invitation sections">
-  <a href="#hero" data-nav="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 15.8 3.5 12.3 4.8 9.2 6.2 6.4 10.2 6.5 12 9.6c1.8-3.1 5.8-3.2 7.2-.4 1.3 3.100-1.200 6.600-7.200 11.300Z"/></svg><span>Home</span></a>
-  <a href="#date" data-nav="date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span>Date</span></a>
-  <a href="#story" data-nav="story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.500c3-1 5.500-.7 7.500 1 2-1.700 4.500-2 7.500-1v12.500c-3-1-5.500-.7-7.500 1-2-1.700-4.500-2-7.500-1Z"/><path d="M12 6.500V19"/></svg><span>Story</span></a>
-  <a href="#details" data-nav="details"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg><span>Details</span></a>
-  <a href="#gallery" data-nav="gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><circle cx="9" cy="10.500" r="1.500"/><path d="m4 17 5-4.500 3.500 3 3-2.500 4.500 4"/></svg><span>Photos</span></a>
-  <a href="#rsvp" data-nav="rsvp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7.500 8 6 8-6"/></svg><span>RSVP</span></a>
+  <a href="#hero" data-nav="hero"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 15.8 3.5 12.3 4.8 9.2 6.2 6.4 10.2 6.5 12 9.6c1.8-3.1 5.8-3.2 7.2-.4 1.3 3.100-1.200 6.600-7.200 11.300Z"/></svg><span data-i18n="dockHome">Home</span></a>
+  <a href="#date" data-nav="date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg><span data-i18n="dockDate">Date</span></a>
+  <a href="#story" data-nav="story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.500c3-1 5.500-.7 7.500 1 2-1.700 4.500-2 7.500-1v12.500c-3-1-5.500-.7-7.500 1-2-1.700-4.500-2-7.500-1Z"/><path d="M12 6.500V19"/></svg><span data-i18n="dockStory">Story</span></a>
+  <a href="#details" data-nav="details"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></svg><span data-i18n="dockDetails">Details</span></a>
+  <a href="#gallery" data-nav="gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><circle cx="9" cy="10.500" r="1.500"/><path d="m4 17 5-4.500 3.500 3 3-2.500 4.500 4"/></svg><span data-i18n="dockPhotos">Photos</span></a>
+  <a href="#rsvp" data-nav="rsvp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="m4 7.500 8 6 8-6"/></svg><span data-i18n="dockRsvp">RSVP</span></a>
 </nav>
 
 <button class="music-btn" id="music-btn" type="button" aria-pressed="false" aria-label="Play background music" hidden>

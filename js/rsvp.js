@@ -63,22 +63,42 @@
     const STORE = 'wedding-rsvp-sent';
     let sending = false;
 
-    // guest-count options
+    // guest-count options & banners (updated on language change too)
     const max = Math.min(Math.max(parseInt(rsvpCfg.maxGuests, 10) || 1, 1), 20);
-    for (let i = 1; i <= max; i++) f.guests.appendChild(W.el('option', { value: String(i), text: i === 1 ? '1 guest (just me)' : `${i} guests` }));
     if (max === 1) f.wrap.remove();
     if (W.guest) f.name.value = W.guest;
 
-    // mode banner + button label
-    const labels = { endpoint: 'Send my reply', whatsapp: 'Reply via WhatsApp', demo: 'Send my reply' };
-    W.$('.btn__label', f.submit).textContent = labels[mode];
-    if (mode === 'demo' && rsvpCfg.demoNotice !== false && f.demo) {
-      f.demo.textContent = 'Demo mode: no RSVP service is connected yet, so replies are NOT stored or sent anywhere. (Set rsvp.endpoint or rsvp.whatsapp in js/config.js.)';
-      f.demo.hidden = false;
-    } else if (mode === 'whatsapp' && f.demo) {
-      f.demo.textContent = 'Your reply will open in WhatsApp as a ready-to-send message — please press send there to complete it.';
-      f.demo.hidden = false;
-    }
+    const syncRsvpLang = () => {
+      if (max > 1 && f.guests) {
+        const prev = f.guests.value;
+        f.guests.textContent = '';
+        for (let i = 1; i <= max; i++) {
+          const txt = i === 1
+            ? W.t('1 guest (just me)', 'ضيف واحد (أنا فقط)')
+            : W.t(`${i} guests`, `${i.toLocaleString('ar-EG')} ضيوف`);
+          f.guests.appendChild(W.el('option', { value: String(i), text: txt }));
+        }
+        if (prev) f.guests.value = prev;
+      }
+      if (mode === 'demo' && rsvpCfg.demoNotice !== false && f.demo) {
+        f.demo.textContent = W.t(
+          'Demo mode: no RSVP service is connected yet, so replies are NOT stored or sent anywhere. (Set rsvp.endpoint or rsvp.whatsapp in js/config.js.)',
+          'وضع المعاينة: لم يتم ربط خدمة حفظ بعد، لذا لن يتم إرسال الرد حالياً.'
+        );
+        f.demo.hidden = false;
+      } else if (mode === 'whatsapp' && f.demo) {
+        f.demo.textContent = W.t(
+          'Your reply will open in WhatsApp as a ready-to-send message — please press send there to complete it.',
+          'سيتم فتح ردك في واتساب كرسالة جاهزة — يُرجى الضغط على إرسال لإتمام التأكيد.'
+        );
+        f.demo.hidden = false;
+      }
+      if (mode === 'whatsapp') {
+        W.$('.btn__label', f.submit).textContent = W.t('Reply via WhatsApp', 'تأكيد عبر واتساب');
+      }
+    };
+    syncRsvpLang();
+    window.addEventListener('wedding:langchange', syncRsvpLang);
 
     form.addEventListener('change', (e) => {
       if (e.target.name === 'attendance') {

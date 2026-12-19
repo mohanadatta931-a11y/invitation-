@@ -7,28 +7,33 @@
 
   window.Wedding.register('guestbook', (W) => {
     /* ---------- gifts ---------- */
-    const gifts = W.cfg.gifts || {};
-    const giftList = W.$('#gift-list');
-    if (giftList && gifts.enabled !== false && Array.isArray(gifts.items)) {
-      const live = W.$('#copy-status');
-      gifts.items.forEach((g) => {
-        if (!g || !g.value) return;
-        const btn = W.el('button', { type: 'button', class: 'btn btn--ghost', text: 'Copy' });
-        btn.addEventListener('click', () => {
-          W.copy(g.value).then((ok) => {
-            btn.textContent = ok ? 'Copied ✓' : 'Select & copy';
-            if (live) live.textContent = ok ? `${g.label} copied to the clipboard` : 'Copy was blocked — please select the text manually';
-            window.setTimeout(() => { btn.textContent = 'Copy'; }, 2200);
+    const renderGifts = () => {
+      const gifts = W.get('gifts') || W.cfg.gifts || {};
+      const giftList = W.$('#gift-list');
+      if (giftList && gifts.enabled !== false && Array.isArray(gifts.items)) {
+        giftList.textContent = '';
+        const live = W.$('#copy-status');
+        gifts.items.forEach((g) => {
+          if (!g || !g.value) return;
+          const btn = W.el('button', { type: 'button', class: 'btn btn--ghost', text: W.t('Copy', 'نسخ') });
+          btn.addEventListener('click', () => {
+            W.copy(g.value).then((ok) => {
+              btn.textContent = ok ? W.t('Copied ✓', 'تم النسخ ✓') : W.t('Select & copy', 'حدّد وانسخ');
+              if (live) live.textContent = ok ? W.t(`${g.label} copied to the clipboard`, `تم نسخ ${g.label}`) : W.t('Copy was blocked — please select the text manually', 'تعذر النسخ التلقائي — يُرجى النسخ يدوياً');
+              window.setTimeout(() => { btn.textContent = W.t('Copy', 'نسخ'); }, 2200);
+            });
           });
+          giftList.appendChild(W.el('li', { class: 'gift' }, [
+            W.el('span', { class: 'gift__label', text: g.label || '' }),
+            W.el('span', { class: 'gift__value', text: g.value }),
+            btn
+          ]));
         });
-        giftList.appendChild(W.el('li', { class: 'gift' }, [
-          W.el('span', { class: 'gift__label', text: g.label || '' }),
-          W.el('span', { class: 'gift__value', text: g.value }),
-          btn
-        ]));
-      });
-      if (!giftList.children.length) { const card = W.$('#gifts'); if (card) card.hidden = true; }
-    }
+        if (!giftList.children.length) { const card = W.$('#gifts'); if (card) card.hidden = true; }
+      }
+    };
+    renderGifts();
+    window.addEventListener('wedding:langchange', renderGifts);
 
     /* ---------- guestbook ---------- */
     const gb = W.cfg.guestbook || {};

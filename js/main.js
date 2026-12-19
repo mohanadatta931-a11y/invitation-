@@ -15,10 +15,144 @@
   const root = doc.documentElement;
   const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  /* ---------- language state (EN / AR) ---------- */
+  const LANG_KEY = 'wedding-lang';
+  let currentLang = (() => {
+    try {
+      const q = new URLSearchParams(window.location.search).get('lang');
+      if (q === 'ar' || q === 'en') return q;
+      const saved = window.localStorage.getItem(LANG_KEY);
+      if (saved === 'ar' || saved === 'en') return saved;
+    } catch (e) { /* ignore */ }
+    return 'en';
+  })();
+
+  const UI_STRINGS = {
+    en: {
+      skipLink: 'Skip to the invitation',
+      dear: 'Dear',
+      factDate: 'Date',
+      factTime: 'Time',
+      factCeremony: 'Ceremony',
+      factVenue: 'Venue',
+      btnRsvp: 'Kindly RSVP',
+      btnSaveDate: 'Save the date',
+      eyebrowSaveDate: 'Save the date',
+      countdownLabel: 'Counting down to forever',
+      unitDays: 'Days',
+      unitHours: 'Hours',
+      unitMinutes: 'Minutes',
+      unitSeconds: 'Seconds',
+      btnCalendar: 'Add to calendar',
+      eyebrowStory: 'How it began',
+      titleStory: 'Our Story',
+      eyebrowDetails: 'The celebration',
+      titleDetails: 'Wedding Details',
+      titleSchedule: 'Wedding Day Schedule',
+      eyebrowGallery: 'Moments',
+      titleGallery: 'Photo Gallery',
+      eyebrowLocation: 'Find us',
+      titleLocation: 'Location',
+      btnMaps: 'Open in Google Maps',
+      btnLoadMap: 'Show map here',
+      eyebrowRsvp: 'Will you join us?',
+      titleRsvp: 'RSVP',
+      labelFullName: 'Full name',
+      legendAttend: 'Will you be attending?',
+      optAccept: 'Joyfully accept',
+      optDecline: 'Regretfully decline',
+      labelGuests: 'Number of guests (including you)',
+      labelMsg: 'A message for the couple',
+      optionalTag: '(optional)',
+      btnSendRsvp: 'Send my reply',
+      eyebrowWishes: 'With love',
+      titleWishes: 'Wishes & Gifts',
+      titleGuestbook: 'Guestbook',
+      labelYourName: 'Your name',
+      labelYourWish: 'Your wishes',
+      btnSendWish: 'Send wishes',
+      btnShare: 'Share this invitation',
+      btnTop: 'Back to the top',
+      dockHome: 'Home',
+      dockDate: 'Date',
+      dockStory: 'Story',
+      dockDetails: 'Details',
+      dockPhotos: 'Photos',
+      dockRsvp: 'RSVP',
+      toggleLabel: 'العربية',
+      toggleAria: 'Switch language to Arabic',
+      copiedMsg: 'Link copied to the clipboard.',
+      copyManualMsg: 'Copy this link to share: ',
+    },
+    ar: {
+      skipLink: 'الانتقال إلى الدعوة',
+      dear: 'عزيزي / عزيزتي',
+      factDate: 'التاريخ',
+      factTime: 'الوقت',
+      factCeremony: 'مراسم الزفاف',
+      factVenue: 'المكان',
+      btnRsvp: 'تأكيد الحضور',
+      btnSaveDate: 'احفظ التاريخ',
+      eyebrowSaveDate: 'احفظ التاريخ',
+      countdownLabel: 'العدّ التنازلي ليوم العمر',
+      unitDays: 'أيام',
+      unitHours: 'ساعات',
+      unitMinutes: 'دقائق',
+      unitSeconds: 'ثوانٍ',
+      btnCalendar: 'إضافة إلى التقويم',
+      eyebrowStory: 'كيف بدأت حكايتنا',
+      titleStory: 'قصتنا',
+      eyebrowDetails: 'الاحتفال',
+      titleDetails: 'تفاصيل الزفاف',
+      titleSchedule: 'برنامج يوم الزفاف',
+      eyebrowGallery: 'لحظاتنا',
+      titleGallery: 'معرض الصور',
+      eyebrowLocation: 'موقع الحفل',
+      titleLocation: 'المكان',
+      btnMaps: 'فتح في خرائط جوجل',
+      btnLoadMap: 'عرض الخريطة هنا',
+      eyebrowRsvp: 'هل ستشاركوننا الفرحة؟',
+      titleRsvp: 'تأكيد الحضور',
+      labelFullName: 'الاسم الكامل',
+      legendAttend: 'هل ستحضر الحفل؟',
+      optAccept: 'أحضر بكل سرور',
+      optDecline: 'أعتذر عن الحضور',
+      labelGuests: 'عدد الضيوف (بمن فيهم أنت)',
+      labelMsg: 'رسالة للعروسين',
+      optionalTag: '(اختياري)',
+      btnSendRsvp: 'إرسال الرد',
+      eyebrowWishes: 'بكل محبة',
+      titleWishes: 'التهاني والهدايا',
+      titleGuestbook: 'دفتر التهاني',
+      labelYourName: 'اسمك',
+      labelYourWish: 'أمنياتك للعروسين',
+      btnSendWish: 'إرسال التهنئة',
+      btnShare: 'مشاركة الدعوة',
+      btnTop: 'العودة للأعلى',
+      dockHome: 'الرئيسية',
+      dockDate: 'التاريخ',
+      dockStory: 'قصتنا',
+      dockDetails: 'التفاصيل',
+      dockPhotos: 'الصور',
+      dockRsvp: 'الحضور',
+      toggleLabel: 'English',
+      toggleAria: 'التبديل إلى اللغة الإنجليزية',
+      copiedMsg: 'تم نسخ رابط الدعوة بنجاح.',
+      copyManualMsg: 'انسخ هذا الرابط للمشاركة: ',
+    }
+  };
+
   /* ---------- tiny helpers ---------- */
   const $ = (sel, scope = doc) => scope.querySelector(sel);
   const $$ = (sel, scope = doc) => Array.from(scope.querySelectorAll(sel));
-  const get = (path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), cfg);
+  const getFrom = (obj, path) => path.split('.').reduce((o, k) => (o == null ? undefined : o[k]), obj);
+  const get = (path) => {
+    if (currentLang === 'ar' && cfg.ar) {
+      const arVal = getFrom(cfg.ar, path);
+      if (arVal !== undefined) return arVal;
+    }
+    return getFrom(cfg, path);
+  };
   const el = (tag, attrs = {}, children = []) => {
     const node = doc.createElement(tag);
     Object.keys(attrs).forEach((k) => {
@@ -37,9 +171,10 @@
   if (!hasDate) console.warn('[wedding] config.date is not a valid ISO date:', cfg.date);
 
   const intl = (opts, date = target) => {
+    const activeLocale = currentLang === 'ar' ? ((cfg.ar && cfg.ar.locale) || 'ar-EG') : (cfg.locale || 'en-GB');
     const base = Object.assign({}, opts);
     try {
-      return new Intl.DateTimeFormat(cfg.locale || 'en-GB', cfg.timeZone ? Object.assign({ timeZone: cfg.timeZone }, base) : base).format(date);
+      return new Intl.DateTimeFormat(activeLocale, cfg.timeZone ? Object.assign({ timeZone: cfg.timeZone }, base) : base).format(date);
     } catch (e) {
       try { return new Intl.DateTimeFormat(undefined, base).format(date); } catch (e2) { return ''; }
     }
@@ -68,6 +203,8 @@
   const W = window.Wedding = {
     cfg, $, $$, el, get, safeUrl, reduceMotion, target, hasDate, zoneParts,
     guest: '',
+    getLang: () => currentLang,
+    t: (en, ar) => (currentLang === 'ar' ? ar : en),
     register(name, init) { modules.push({ name, init }); },
     formatDate(kind) { return FORMATS[kind] ? FORMATS[kind]() : ''; },
     copy(text) {
@@ -90,7 +227,24 @@
 
   /* ---------- bind config → DOM ---------- */
   function bindConfig() {
-    if (cfg.site && cfg.site.title) doc.title = cfg.site.title;
+    root.lang = currentLang;
+    root.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+
+    const dict = UI_STRINGS[currentLang] || UI_STRINGS.en;
+    const toggleBtn = $('#lang-toggle');
+    if (toggleBtn) {
+      const lbl = $('.lang-btn__text', toggleBtn);
+      if (lbl) lbl.textContent = dict.toggleLabel;
+      toggleBtn.setAttribute('aria-label', dict.toggleAria);
+    }
+
+    const localizedTitle = get('site.title');
+    if (localizedTitle) doc.title = localizedTitle;
+
+    $$('[data-i18n]').forEach((node) => {
+      const key = node.getAttribute('data-i18n');
+      if (dict[key] !== undefined) node.textContent = dict[key];
+    });
 
     $$('[data-cfg]').forEach((node) => {
       const v = get(node.getAttribute('data-cfg'));
@@ -102,8 +256,14 @@
         if (out) node.textContent = out;
       });
     }
+    const cFirst = get('couple.first') || cfg.couple.first;
+    const cSecond = get('couple.second') || cfg.couple.second;
     const initial = (s) => (Array.from(String(s || '').trim())[0] || '').toUpperCase();
-    $$('[data-monogram]').forEach((n) => { n.textContent = initial(cfg.couple.first) + '&' + initial(cfg.couple.second); });
+    $$('[data-monogram]').forEach((n) => {
+      n.textContent = currentLang === 'ar'
+        ? initial(cFirst) + ' و ' + initial(cSecond)
+        : initial(cfg.couple.first) + '&' + initial(cfg.couple.second);
+    });
 
     // optional ?guest=Name personalisation (set with textContent only — never HTML)
     try {
@@ -112,19 +272,37 @@
       if (g) {
         W.guest = g;
         const box = $('#intro-guest');
-        if (box) { $('span', box).textContent = g; box.hidden = false; }
+        if (box) {
+          const gTarget = $('.intro__guest-name', box) || $('span:last-of-type', box);
+          if (gTarget) gTarget.textContent = g;
+          box.hidden = false;
+        }
       }
     } catch (e) { /* URLSearchParams unsupported: ignore */ }
 
     renderStory(); renderEvents(); renderSchedule(); renderDressCode(); renderCalendar(); setupLocation();
     renderOptionalSections();
+    prepareSplits();
+    if (state.opened) {
+      $$('[data-reveal], .name, .names, .section__head').forEach((n) => n.classList.add('in'));
+    }
+  }
+
+  function setLanguage(lang) {
+    if (lang !== 'ar' && lang !== 'en') return;
+    currentLang = lang;
+    try { window.localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+    bindConfig();
+    window.dispatchEvent(new CustomEvent('wedding:langchange', { detail: { lang } }));
   }
 
   function renderStory() {
-    const host = $('#story-list'); const items = cfg.story;
+    const host = $('#story-list');
+    const items = get('story');
     if (!host || !Array.isArray(items) || !items.length) { const s = $('#story'); if (s) s.hidden = true; hideDock('story'); return; }
+    host.textContent = '';
     items.forEach((it) => {
-      host.appendChild(el('li', { class: 'tl-item', 'data-reveal': '' }, el('div', { class: 'card' }, [
+      host.appendChild(el('li', { class: 'tl-item' + (state.opened ? ' in' : ''), 'data-reveal': '' }, el('div', { class: 'card' }, [
         el('p', { class: 'tl-when', text: it.when || '' }),
         el('h3', { class: 'tl-title', text: it.title || '' }),
         el('p', { class: 'muted', text: it.text || '' })
@@ -134,9 +312,11 @@
 
   function renderEvents() {
     const host = $('#event-list');
-    if (!host || !Array.isArray(cfg.events)) return;
-    cfg.events.forEach((ev) => {
-      host.appendChild(el('article', { class: 'card event', 'data-reveal': '' }, [
+    const events = get('events');
+    if (!host || !Array.isArray(events)) return;
+    host.textContent = '';
+    events.forEach((ev) => {
+      host.appendChild(el('article', { class: 'card event' + (state.opened ? ' in' : ''), 'data-reveal': '' }, [
         el('h3', { class: 'card__title', text: ev.title || '' }),
         el('p', { class: 'event__time', text: ev.time || '' }),
         el('p', { class: 'event__venue', text: ev.venue || '' }),
@@ -148,13 +328,16 @@
 
   function renderSchedule() {
     const host = $('#schedule-list');
-    if (!host || !Array.isArray(cfg.schedule)) return;
-    cfg.schedule.forEach((s) => host.appendChild(el('li', {}, [el('span', { class: 't', text: s.time || '' }), el('span', { class: 'l', text: s.label || '' })])));
+    const items = get('schedule');
+    if (!host || !Array.isArray(items)) return;
+    host.textContent = '';
+    items.forEach((s) => host.appendChild(el('li', {}, [el('span', { class: 't', text: s.time || '' }), el('span', { class: 'l', text: s.label || '' })])));
   }
 
   function renderDressCode() {
     const sw = $('#swatch-list'); const dc = cfg.dressCode || {};
     if (sw && Array.isArray(dc.colors)) {
+      sw.textContent = '';
       dc.colors.forEach((c) => {
         if (!/^#[0-9a-f]{3,8}$/i.test(c.hex || '')) return;
         const li = el('li', { class: 'swatch', role: 'img', 'aria-label': c.name || c.hex, title: c.name || '' });
@@ -162,27 +345,33 @@
       });
     }
     const notes = $('#notes-list');
-    if (notes && Array.isArray(cfg.notes)) cfg.notes.forEach((n) => notes.appendChild(el('li', { text: n })));
+    const noteItems = get('notes');
+    if (notes && Array.isArray(noteItems)) {
+      notes.textContent = '';
+      noteItems.forEach((n) => notes.appendChild(el('li', { text: n })));
+    }
   }
 
   function renderCalendar() {
     const host = $('#calendar');
     if (!host) return;
     if (!hasDate) { host.hidden = true; return; }
+    host.textContent = '';
     const { y, m, d } = zoneParts();
-    const ws = cfg.weekStartsOn === 0 ? 0 : 1;
+    const ws = currentLang === 'ar' ? 6 : (cfg.weekStartsOn === 0 ? 0 : 1);
     const offset = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() - ws + 7) % 7;
     const days = new Date(Date.UTC(y, m, 0)).getUTCDate();
-    const utc = (opts, date) => { try { return new Intl.DateTimeFormat(cfg.locale || 'en-GB', Object.assign({ timeZone: 'UTC' }, opts)).format(date); } catch (e) { return ''; } };
+    const activeLocale = currentLang === 'ar' ? ((cfg.ar && cfg.ar.locale) || 'ar-EG') : (cfg.locale || 'en-GB');
+    const utc = (opts, date) => { try { return new Intl.DateTimeFormat(activeLocale, Object.assign({ timeZone: 'UTC' }, opts)).format(date); } catch (e) { return ''; } };
 
     host.setAttribute('role', 'img');
-    host.setAttribute('aria-label', `Calendar for ${utc({ month: 'long', year: 'numeric' }, new Date(Date.UTC(y, m - 1, 1)))}. The wedding is on ${W.formatDate('weekday')} ${W.formatDate('date-long')}.`);
+    host.setAttribute('aria-label', `${utc({ month: 'long', year: 'numeric' }, new Date(Date.UTC(y, m - 1, 1)))}. ${W.formatDate('weekday')} ${W.formatDate('date-long')}.`);
     host.appendChild(el('p', { class: 'calendar__head', 'aria-hidden': 'true', text: utc({ month: 'long', year: 'numeric' }, new Date(Date.UTC(y, m - 1, 1))) }));
     const grid = el('div', { class: 'calendar__grid', 'aria-hidden': 'true' });
     for (let i = 0; i < 7; i++) grid.appendChild(el('span', { class: 'cal-dow', text: utc({ weekday: 'short' }, new Date(Date.UTC(2021, 0, 3 + ((ws + i) % 7)))) }));
     for (let i = 0; i < offset; i++) grid.appendChild(el('span', { class: 'cal-day is-empty' }));
     for (let n = 1; n <= days; n++) {
-      grid.appendChild(el('span', { class: 'cal-day' + (n === d ? ' is-the-day' : '') }, n === d ? el('span', { text: String(n) }) : String(n)));
+      grid.appendChild(el('span', { class: 'cal-day' + (n === d ? ' is-the-day' : '') }, n === d ? el('span', { text: currentLang === 'ar' ? n.toLocaleString('ar-EG') : String(n) }) : (currentLang === 'ar' ? n.toLocaleString('ar-EG') : String(n))));
     }
     host.appendChild(grid);
   }
@@ -246,9 +435,10 @@
     const status = $('#share-status');
     const url = window.location.href.split('#')[0];
     const say = (t) => { if (status) status.textContent = t; };
-    const data = { title: (cfg.site && cfg.site.title) || doc.title, text: (cfg.closing && cfg.closing.shareText) || '', url };
+    const dict = UI_STRINGS[currentLang] || UI_STRINGS.en;
+    const data = { title: get('site.title') || doc.title, text: get('closing.shareText') || '', url };
     if (navigator.share) { navigator.share(data).catch(() => { /* user cancelled */ }); return; }
-    W.copy(url).then((ok) => say(ok ? 'Link copied to the clipboard.' : 'Copy this link to share: ' + url));
+    W.copy(url).then((ok) => say(ok ? dict.copiedMsg : dict.copyManualMsg + url));
   }
 
   /* ---------- scroll reveals ---------- */
@@ -257,8 +447,12 @@
     let base = 380;
     $$('[data-split]').forEach((node) => {
       const text = node.textContent;
-      const chars = Array.from(text);
       node.textContent = '';
+      if (currentLang === 'ar') {
+        node.textContent = text;
+        return;
+      }
+      const chars = Array.from(text);
       node.appendChild(el('span', { class: 'sr-only', text }));
       chars.forEach((c, i) => {
         const s = el('span', { class: 'ch', 'aria-hidden': 'true', text: c });
@@ -423,6 +617,12 @@
   function boot() {
     bindConfig();
     setupActions();
+    const langBtn = $('#lang-toggle');
+    if (langBtn) {
+      langBtn.addEventListener('click', () => {
+        setLanguage(currentLang === 'ar' ? 'en' : 'ar');
+      });
+    }
     modules.forEach((m) => {
       try { m.init(W); } catch (err) { console.error('[wedding] feature "' + m.name + '" failed to start:', err); }
     });

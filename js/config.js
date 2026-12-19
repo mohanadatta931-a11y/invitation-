@@ -96,12 +96,12 @@ window.WEDDING_CONFIG = {
 
   /* ---- Gallery (swap files in assets/images/ or paste any image URL) ----- */
   gallery: [
-    { src: "assets/images/WhatsApp Image 2026-11-01 at 12.19.20 AM.jpeg", alt: "The couple together, portrait",       width: 800,  height: 1000 },
-    { src: "assets/images/WhatsApp Image 2026-10-31 at 11.34.37 PM (1).jpeg", alt: "The couple laughing, landscape",      width: 1000, height: 800 },
-    { src: "assets/images/WhatsApp Image 2026-10-31 at 11.34.38 PM (1).jpeg", alt: "A detail from their story, square",   width: 800,  height: 800 },
-    { src: "assets/images/WhatsApp Image 2026-10-31 at 11.34.38 PM (3).jpeg", alt: "A quiet moment, portrait",            width: 800,  height: 1000 },
-    { src: "assets/images/WhatsApp Image 2026-10-31 at 11.34.38 PM.jpeg", alt: "Walking together, landscape",         width: 1000, height: 800 },
-    { src: "assets/images/WhatsApp Image 2026-10-31 at 11.34.37 PM.jpeg", alt: "The engagement, square",              width: 800,  height: 800 }
+    { src: "assets/images/gallery-1.jpg", alt: "Quiet moment together by the sea",        width: 736, height: 916 },
+    { src: "assets/images/gallery-2.jpg", alt: "Hand in hand with wedding rings",         width: 736, height: 981 },
+    { src: "assets/images/gallery-3.jpg", alt: "Coffee date laughter in the sun",         width: 576, height: 901 },
+    { src: "assets/images/gallery-4.jpg", alt: "Together through the winter snow",        width: 720, height: 899 },
+    { src: "assets/images/gallery-5.jpg", alt: "Evening smiles side by side",             width: 732, height: 1024 },
+    { src: "assets/images/gallery-6.jpg", alt: "Under the blue sky and palm trees",       width: 736, height: 904 }
   ],
 
   /* ---- RSVP ---------------------------------------------------------------
@@ -151,6 +151,81 @@ window.WEDDING_CONFIG = {
 
   /* ---- Browser tab / share ---------------------------------------------------- */
   site: {
-    title: "Layla & Omar — Wedding Invitation"
+    title: "Basmala & Mohnad — Wedding Invitation"
+  },
+
+  /* ---- Arabic translation (used when switching to العربية) --------------- */
+  ar: {
+    couple: {
+      first: "بسملة",
+      second: "مهند",
+      firstRole: "العروس",
+      secondRole: "العريس",
+      headline: "بكل فرح وسرور نُعلن زفاف",
+      message: "بمشاركة عائلتينا، نتشرّف بدعوتكم للاحتفال ببداية عمرنا معاً. حضوركم يُتمّ فرحتنا."
+    },
+    locale: "ar-EG",
+    countdown: {
+      expiredToday: "اليوم هو يوم العمر — يسعدنا الاحتفال معكم!",
+      expiredAfter: "شكراً لمشاركتكم فرحتنا."
+    },
+    intro: {
+      kicker: "هذه الدعوة مُخصّصة لك",
+      hint: "اضغط على الختم للفتح",
+      musicNote: "تُفتح مع موسيقى هادئة"
+    },
+    venue: {
+      name: "قاعة ذا جاردن",
+      address: "١٢ شارع المثال، الزمالك، القاهرة، مصر",
+      city: "القاهرة، مصر",
+      note: "يتوفّر موقف سيارات مجاني في الموقع."
+    },
+    events: [
+      { title: "عقد القران", time: "٦:٠٠ مساءً", venue: "قاعة ذا جاردن", address: "١٢ شارع المثال، الزمالك، القاهرة", note: "يُرجى الحضور قبل الموعد بـ ٢٠ دقيقة." },
+      { title: "حفل الاستقبال", time: "٨:٠٠ مساءً", venue: "قاعة ذا جاردن — القاعة الكبرى", address: "العشاء والموسيقى والاحتفال", note: "يُقدّم العشاء في تمام الساعة ٩:٠٠ مساءً." }
+    ],
+    schedule: [
+      { time: "٥:٣٠ م", label: "وصول الضيوف" },
+      { time: "٦:٠٠ م", label: "مراسم الزفاف" },
+      { time: "٧:٠٠ م", label: "استراحة الترحيب" },
+      { time: "٨:٠٠ م", label: "بداية الحفل" },
+      { time: "٩:٠٠ م", label: "العشاء" },
+      { time: "١٠:٣٠ م", label: "الرقصة الأولى والاحتفال" },
+      { time: "١٢:٠٠ ص", label: "الختام والوداع" }
+    ],
+    dressCode: {
+      title: "دليل الألوان والملابس",
+      note: "ملابس رسمية أنيقة — نُرحب بدرجات الأزرق الهادئ، العاجي، والوردي الفاتح."
+    },
+    notes: [
+      "يُرجى تأكيد الحضور قبل ١ مايو ٢٠٢٧.",
+      "نعتذر بلطف عن اصطحاب الأطفال، مع خالص المحبة.",
+      "التصوير متاح ومُرحب به خلال الحفل."
+    ],
+    story: [
+      { when: "البداية", title: "كيف التقينا", text: "من أول لقاء جمعنا، أدركنا أن هذه اللحظة ستكون بداية أجمل حكاية." },
+      { when: "الرحلة", title: "أولى ذكرياتنا", text: "أوقات مليئة بالضحك والتفاصيل الدافئة التي قرّبت قلوبنا أكثر." },
+      { when: "الوعد", title: "الخطوبة", text: "اللحظة التي تعاهدنا فيها أن نكمل بقية العمر معاً." },
+      { when: "اليوم", title: "بداية الأبدية", text: "يسعدنا أن نبدأ فصلنا الأجمل بوجودكم معنا في ليلة العمر." }
+    ],
+    rsvp: {
+      deadline: "يُرجى تأكيد الحضور قبل ١ مايو ٢٠٢٧"
+    },
+    gifts: {
+      title: "الهدايا والمباركات",
+      text: "حضوركم هو أجمل هدية لنا. وإن رغبتم في تقديم مباركة إضافية، إليكم بياناتنا:",
+      items: [
+        { label: "تحويل بنكي (IBAN)", value: "EG00 0000 0000 0000 0000 0000 0000" },
+        { label: "محفظة إلكترونية", value: "+20 10 182 341 52" }
+      ]
+    },
+    closing: {
+      title: "بكل حب وامتنان",
+      text: "شكراً لكونكم جزءاً من حكايتنا. نتطلع بشوق للاحتفال معكم.",
+      shareText: "يسعدنا دعوتكم لحضور حفل زفافنا!"
+    },
+    site: {
+      title: "بسملة ومهند — دعوة زفاف"
+    }
   }
 };

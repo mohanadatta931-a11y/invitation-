@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="800" viewBox="0 0 1000 800">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E6E2"/><stop offset="1" stop-color="#FBF8F2"/></linearGradient>
-<filter id="b"><feGaussianBlur stdDeviation="71"/></filter></defs>
-<rect width="1000" height="800" fill="url(#g)"/>
-<g filter="url(#b)" opacity=".55"><circle cx="250.0" cy="240.0" r="220.0" fill="#E0B8B1"/><circle cx="780.0" cy="576.0" r="260.0" fill="#F6E6E2"/><circle cx="700.0" cy="160.0" r="120.0" fill="#8A5A55" opacity=".5"/></g>
-<rect x="60.0" y="40.0" width="880.0" height="720.0" rx="6" fill="none" stroke="#8A5A55" stroke-opacity=".35" stroke-width="2"/>
-<g transform="translate(500.0 382.0) scale(2.2)" fill="#8A5A55" fill-opacity=".55"><path d="M0 -6 C-2 -12 -12 -12 -12 -4 C-12 3 -4 8 0 13 C4 8 12 3 12 -4 C12 -12 2 -12 0 -6Z"/></g>
-<text x="500.0" y="448.0" text-anchor="middle" font-family="Georgia,serif" font-size="35" letter-spacing="4" fill="#8A5A55" fill-opacity=".8">YOUR PHOTO 5</text>
-</svg>
