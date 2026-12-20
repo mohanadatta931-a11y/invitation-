@@ -82,7 +82,6 @@ window.WEDDING_CONFIG = {
   /* ---- Extra guest notes ------------------------------------------------- */
   notes: [
     "Kindly reply before 1 May 2027.",
-    "Adults-only celebration, with love.",
     "Photography is welcome during the reception."
   ],
 
@@ -199,7 +198,6 @@ window.WEDDING_CONFIG = {
     },
     notes: [
       "يُرجى تأكيد الحضور قبل ١ مايو ٢٠٢٧.",
-      "نعتذر بلطف عن اصطحاب الأطفال، مع خالص المحبة.",
       "التصوير متاح ومُرحب به خلال الحفل."
     ],
     story: [

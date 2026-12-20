@@ -446,7 +446,12 @@
   function prepareSplits() {
     let base = 380;
     $$('[data-split]').forEach((node) => {
-      const text = node.textContent;
+      const cfgKey = node.getAttribute('data-cfg');
+      const rawText = (cfgKey && typeof get(cfgKey) === 'string')
+        ? get(cfgKey)
+        : (node.dataset.splitRaw || node.textContent || '');
+      node.dataset.splitRaw = rawText;
+      const text = rawText;
       node.textContent = '';
       if (currentLang === 'ar') {
         node.textContent = text;
@@ -582,7 +587,7 @@
   }
   function setupIntro() {
     const intro = $('#intro'); const seal = $('#seal');
-    prepareSplits(); staggerSiblings();
+    staggerSiblings();
     if (!intro || !seal || (cfg.intro && cfg.intro.enabled === false)) {
       if (intro) intro.hidden = true;
       finishOpen();
